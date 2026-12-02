@@ -1,0 +1,35 @@
+<!--
+     CARD CORSO
+     Versione compatta: copertina, titolo, livello,
+     istruttore/durata, prezzo e due azioni.
+     -->
+
+<article class="corso-card">
+  <!-- Copertina: sfondo neutro + emoji -->
+  <div class="copertina">
+    <span class="badge-categoria">{{ corso().categoria }}</span>
+    <span class="emoji">{{ corso().emoji }}</span>
+  </div>
+
+  <div class="contenuto">
+    <div class="titolo">
+      <h3>{{ corso().nome }}</h3>
+      <span class="livello">{{ corso().livello }}</span>
+    </div>
+
+    <p class="meta">{{ corso().istruttore }} · {{ corso().durata }} min</p>
+    <p class="orario">{{ corso().orario }}</p>
+
+    <div class="piede">
+      <strong>{{ corso().prezzo | currency: 'EUR' }}</strong>
+      <span>{{ corso().postiDisponibili }} posti</span>
+    </div>
+
+    <div class="azioni">
+      <button class="btn btn--primario" type="button" (click)="prenota.emit(corso())">
+        Prenota
+      </button>
+      <a class="btn btn--fantasma" [routerLink]="['/corsi', corso().id]">Dettagli</a>
+    </div>
+  </div>
+</article>

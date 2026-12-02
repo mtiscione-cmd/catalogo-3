@@ -1,0 +1,317 @@
+/*
+   STILI GLOBALI
+   Versione minimale: pochi colori, pochi effetti e componenti
+   semplici. Gli stili dei singoli componenti restano nei loro
+   file .scss.
+   */
+
+/* 1. VARIABILI */
+:root {
+  --verde: #14251f;
+  --verde-2: #203a30;
+  --lime: #c9f24d;
+  --testo: #1a2420;
+  --morbido: #6b7771;
+  --sfondo: #faf9f5;
+  --superficie: #ffffff;
+  --bordo: #e5e5dd;
+  --raggio: 14px;
+  --font: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 2. RESET E BASE */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--sfondo);
+  color: var(--testo);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 3. LAYOUT */
+.container {
+  width: min(1100px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.sezione {
+  padding: 56px 0;
+}
+
+.occhiello {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--morbido);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* 4. BOTTONI */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn--primario {
+  background: var(--lime);
+  color: var(--verde);
+}
+
+.btn--primario:hover {
+  background: #b8e03a;
+}
+
+.btn--scuro {
+  background: var(--verde);
+  color: #ffffff;
+}
+
+.btn--scuro:hover {
+  background: var(--verde-2);
+}
+
+.btn--fantasma {
+  background: transparent;
+  color: var(--testo);
+  border-color: var(--bordo);
+}
+
+.btn--fantasma:hover {
+  border-color: var(--testo);
+}
+
+.btn--chiaro {
+  background: #ffffff;
+  color: var(--verde);
+}
+
+.btn--blocco {
+  width: 100%;
+}
+
+.btn--piccolo {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 5. LOGO */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--verde);
+  color: var(--lime);
+  font-weight: 900;
+}
+
+.logo-text strong {
+  margin-left: 3px;
+  font-weight: 500;
+  color: var(--morbido);
+}
+
+/* 6. COPERTINE DEI CORSI
+   Sfondo neutro ed emoji: niente colori per categoria.
+*/
+.copertina {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #f1f0ea;
+}
+
+.copertina .emoji {
+  font-size: 2.6rem;
+}
+
+.badge-categoria {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--morbido);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* 7. LIVELLO */
+.livello {
+  display: inline-flex;
+  padding: 3px 9px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: #f0f1ea;
+  color: var(--morbido);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* 8. FORM */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo > span {
+  color: var(--morbido);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--bordo);
+  border-radius: 9px;
+  background: var(--superficie);
+  color: var(--testo);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--verde);
+}
+
+.errore {
+  color: #b91c1c;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.riga {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--morbido);
+  font-size: 0.82rem;
+}
+
+.check input {
+  margin-top: 4px;
+  accent-color: var(--verde);
+}
+
+/* 9. INTESTAZIONE PAGINE */
+.intestazione-pagina {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.intestazione-pagina h1 {
+  margin-bottom: 6px;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.intestazione-pagina p {
+  color: var(--morbido);
+}
+
+/* 10. STATO VUOTO */
+.stato-vuoto {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  text-align: center;
+}
+
+.stato-vuoto > span:first-child {
+  font-size: 2rem;
+}
+
+.stato-vuoto h3 {
+  font-size: 1.1rem;
+}
+
+.stato-vuoto p {
+  max-width: 400px;
+  color: var(--morbido);
+  font-size: 0.9rem;
+}
+
+.stato-vuoto .btn {
+  margin-top: 6px;
+}
+
+@media (max-width: 620px) {
+  .riga {
+    grid-template-columns: 1fr;
+  }
+}

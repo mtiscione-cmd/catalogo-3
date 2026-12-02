@@ -1,0 +1,88 @@
+<!--
+     ESERCIZI
+     Contenuti caricati da un'API pubblica.
+     -->
+
+<section class="pagina">
+  <div class="container">
+    <header class="intestazione-pagina">
+      <span class="occhiello">API pubblica</span>
+      <h1>Esercizi</h1>
+      <p>
+        Una selezione di esercizi caricata da wger.de. Puoi cercare per nome, categoria,
+        attrezzatura o muscolo. I nomi restano nella lingua originale dell'API.
+      </p>
+    </header>
+
+    <label class="campo ricerca">
+      <span>Cerca esercizio</span>
+      <input
+        type="search"
+        placeholder="Es. squat, gambe, manubri"
+        (input)="aggiornaFiltro($event)"
+      />
+    </label>
+
+    <!-- 1. CARICAMENTO -->
+    @if (caricamento()) {
+      <div class="stato-vuoto" role="status">
+        <span>⏳</span>
+        <h3>Caricamento esercizi...</h3>
+        <p>Sto contattando l'API pubblica.</p>
+      </div>
+    }
+
+    <!-- 2. ERRORE -->
+    @else if (errore()) {
+      <div class="stato-vuoto" role="alert">
+        <span>⚠️</span>
+        <h3>Qualcosa è andato storto</h3>
+        <p>{{ errore() }}</p>
+        <button class="btn btn--primario" type="button" (click)="riprova()">Riprova</button>
+      </div>
+    }
+
+    <!-- 3. NESSUN RISULTATO -->
+    @else if (eserciziFiltrati().length === 0) {
+      <div class="stato-vuoto">
+        <span>🔍</span>
+        <h3>Nessun esercizio trovato</h3>
+
+        @if (esercizi().length === 0) {
+          <p>L'API non ha restituito esercizi. Riprova tra poco.</p>
+        } @else {
+          <p>Prova a cambiare il testo della ricerca.</p>
+        }
+      </div>
+    }
+
+    <!-- 4. RISULTATI -->
+    @else {
+      <p class="conteggio">{{ eserciziFiltrati().length }} esercizi</p>
+
+      <div class="griglia">
+        @for (esercizio of eserciziFiltrati(); track esercizio.id) {
+          <article class="esercizio-card">
+            <div class="esercizio-cover">
+              <span class="badge-categoria">{{ esercizio.categoria }}</span>
+              <span class="emoji">{{ esercizio.emoji }}</span>
+            </div>
+
+            <div class="esercizio-contenuto">
+              <h3>{{ esercizio.nome }}</h3>
+              <p class="meta">{{ esercizio.attrezzatura }}</p>
+              <p class="muscoli">{{ esercizio.muscoli }}</p>
+              <p class="descrizione">{{ esercizio.descrizione }}</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <p class="fonte">
+        Esercizi forniti da
+        <a href="https://wger.de" target="_blank" rel="noopener">wger.de</a>
+        (licenza CC BY-SA).
+      </p>
+    }
+  </div>
+</section>

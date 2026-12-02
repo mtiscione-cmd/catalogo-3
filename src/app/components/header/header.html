@@ -1,0 +1,56 @@
+<!--
+     HEADER: logo + navigazione
+     -->
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- Logo: clicca e torna alla home -->
+    <a class="logo" routerLink="/" (click)="chiudiMenu()">
+      <span class="logo-icon">F</span>
+      <span class="logo-text">Fitness<strong>Club</strong></span>
+    </a>
+
+    <!-- Bottone hamburger: visibile solo su mobile -->
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuAperto()"
+      aria-label="Apri o chiudi il menu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Navigazione: la classe "aperto" viene aggiunta dal signal -->
+    <nav class="main-nav" [class.aperto]="menuAperto()">
+      <a
+        routerLink="/"
+        routerLinkActive="attivo"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="chiudiMenu()"
+      >
+        Home
+      </a>
+
+      <a routerLink="/corsi" routerLinkActive="attivo" (click)="chiudiMenu()">Corsi</a>
+
+      <a routerLink="/esercizi" routerLinkActive="attivo" (click)="chiudiMenu()">Esercizi</a>
+
+      <a
+        class="link-prenotazioni"
+        routerLink="/prenotazioni"
+        routerLinkActive="attivo"
+        (click)="chiudiMenu()"
+      >
+        Le mie prenotazioni
+
+        <!-- @if: il badge compare solo se c'è almeno una prenotazione -->
+        @if (numeroPrenotazioni() > 0) {
+          <span class="badge-prenotazioni">{{ numeroPrenotazioni() }}</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>

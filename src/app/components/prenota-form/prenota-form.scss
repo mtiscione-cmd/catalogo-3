@@ -1,0 +1,108 @@
+/*
+   STILI DEL FORM DI PRENOTAZIONE
+   */
+
+.prenotazione {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 40px;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--bordo);
+}
+
+/* Riepilogo */
+.prenotazione-info h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.prenotazione-info > p {
+  margin-top: 6px;
+  color: var(--morbido);
+  font-size: 0.88rem;
+}
+
+.riepilogo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0 0;
+}
+
+.riepilogo div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.riepilogo dt {
+  color: var(--morbido);
+}
+
+.riepilogo dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.totale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 9px;
+  background: var(--superficie);
+  font-size: 0.86rem;
+}
+
+.totale span {
+  color: var(--morbido);
+}
+
+.totale strong {
+  font-size: 1.05rem;
+}
+
+/* Avvisi */
+.avviso {
+  padding: 20px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.avviso--ok {
+  background: #f2f8e6;
+  border-color: #d9e8bd;
+}
+
+.avviso h3 {
+  font-size: 1.1rem;
+}
+
+.avviso p {
+  margin-top: 4px;
+  color: var(--morbido);
+  font-size: 0.88rem;
+}
+
+.avviso .btn {
+  margin-top: 12px;
+}
+
+@media (max-width: 820px) {
+  .prenotazione {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

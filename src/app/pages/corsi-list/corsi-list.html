@@ -1,0 +1,74 @@
+<!--
+     ELENCO CORSI
+     -->
+
+<section class="pagina-corsi">
+  <div class="container">
+    <header class="intestazione-pagina">
+      <span class="occhiello">Catalogo</span>
+      <h1>Trova il corso giusto per te</h1>
+      <p>Filtra per disciplina e livello, oppure cerca per nome, istruttore o categoria.</p>
+    </header>
+
+    <!--
+         FILTRI (Reactive Forms)
+         [formGroup] collega il form al FormGroup della classe.
+         formControlName collega ogni campo al suo FormControl.
+         -->
+    <form class="filtri" [formGroup]="filtri">
+      <label class="campo campo-ricerca">
+        <span>Cerca</span>
+        <input type="search" formControlName="testo" placeholder="Es. yoga, Luca, HIIT" />
+      </label>
+
+      <label class="campo">
+        <span>Disciplina</span>
+        <select formControlName="categoria">
+          <option value="Tutte">Tutte</option>
+          @for (categoria of categorie; track categoria) {
+            <option [value]="categoria">{{ categoria }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Livello</span>
+        <select formControlName="livello">
+          <option value="Tutti">Tutti</option>
+          @for (livello of livelli; track livello) {
+            <option [value]="livello">{{ livello }}</option>
+          }
+        </select>
+      </label>
+
+      <button class="btn btn--fantasma" type="button" (click)="resetFiltri()">Azzera</button>
+    </form>
+
+    <!-- Conteggio dei risultati -->
+    <p class="conteggio">
+      {{ corsiFiltrati().length }}
+      {{ corsiFiltrati().length === 1 ? 'corso trovato' : 'corsi trovati' }}
+    </p>
+
+    <!--
+         GRIGLIA DELLE CARD
+         @for ripete il componente per ogni corso.
+         track corso.id permette ad Angular di riutilizzare i nodi.
+         @empty mostra il contenuto quando la lista è vuota.
+         -->
+    <div class="griglia">
+      @for (corso of corsiFiltrati(); track corso.id) {
+        <app-corso-card [corso]="corso" (prenota)="apriCorso($event)" />
+      } @empty {
+        <div class="stato-vuoto">
+          <span>🔍</span>
+          <h3>Nessun corso trovato</h3>
+          <p>Prova a cambiare disciplina, livello o testo di ricerca.</p>
+          <button class="btn btn--primario" type="button" (click)="resetFiltri()">
+            Mostra tutti i corsi
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

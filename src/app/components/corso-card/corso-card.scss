@@ -1,0 +1,82 @@
+/*
+   STILI DELLA CARD CORSO
+   */
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.corso-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.copertina {
+  height: 120px;
+}
+
+.contenuto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px;
+}
+
+.titolo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.titolo h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.meta {
+  color: var(--morbido);
+  font-size: 0.82rem;
+}
+
+.orario {
+  color: var(--morbido);
+  font-size: 0.78rem;
+}
+
+.piede {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.piede strong {
+  font-size: 1rem;
+}
+
+.piede span {
+  color: var(--morbido);
+  font-size: 0.75rem;
+}
+
+.azioni {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.azioni .btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}

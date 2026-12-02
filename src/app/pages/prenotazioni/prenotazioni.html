@@ -1,0 +1,64 @@
+<!--
+     LE MIE PRENOTAZIONI
+     -->
+
+<section class="pagina">
+  <div class="container">
+    <header class="intestazione-pagina">
+      <h1>Le mie prenotazioni</h1>
+      <p>Qui trovi le lezioni prenotate. Puoi annullarle in qualsiasi momento.</p>
+    </header>
+
+    @if (prenotazioni().length > 0) {
+      <!-- Riepilogo in una sola riga -->
+      <div class="riepilogo">
+        <span>
+          {{ numero() }}
+          {{ numero() === 1 ? 'prenotazione' : 'prenotazioni' }}
+        </span>
+        <span>{{ partecipantiTotali() }} posti</span>
+        <strong>{{ totale() | currency: 'EUR' }}</strong>
+      </div>
+
+      <!-- Lista -->
+      <div class="lista">
+        @for (prenotazione of prenotazioni(); track prenotazione.id) {
+          <article class="riga">
+            <div class="data">
+              <span class="giorno">{{ prenotazione.data | date: 'dd' }}</span>
+              <span class="mese">{{ prenotazione.data | date: 'MMM' }}</span>
+            </div>
+
+            <div class="dettagli">
+              <h3>{{ prenotazione.corsoNome }}</h3>
+              <p>
+                {{ prenotazione.data | date: 'EEEE d MMMM yyyy' }} ·
+                {{ prenotazione.partecipanti }}
+                {{ prenotazione.partecipanti === 1 ? 'partecipante' : 'partecipanti' }} ·
+                {{ prenotazione.nome }}
+              </p>
+            </div>
+
+            <strong class="totale">{{ prenotazione.totale | currency: 'EUR' }}</strong>
+
+            <button
+              class="btn btn--fantasma btn--piccolo"
+              type="button"
+              (click)="rimuovi(prenotazione.id)"
+            >
+              Annulla
+            </button>
+          </article>
+        }
+      </div>
+    } @else {
+      <!-- Stato vuoto -->
+      <div class="stato-vuoto">
+        <span>📅</span>
+        <h3>Nessuna prenotazione</h3>
+        <p>Non hai ancora prenotato nessuna lezione. Dai un'occhiata al catalogo!</p>
+        <a class="btn btn--primario" routerLink="/corsi">Scopri i corsi</a>
+      </div>
+    }
+  </div>
+</section>

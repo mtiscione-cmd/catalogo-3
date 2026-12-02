@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+     PAGINA HOST DELL'APPLICAZIONE
+     Questo è l'unico file HTML "vero" del progetto.
+     Angular non lo gestisce come template di un componente:
+     qui dentro viene montata l'app nel tag <app-root>.
+     -->
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+
+    <!-- Titolo mostrato nella scheda del browser. -->
+    <title>Fitness Club — Corsi e prenotazioni</title>
+
+    <!-- Base degli URL: necessaria perché il router funzioni
+         anche quando l'app viene pubblicata in una sottocartella. -->
+    <base href="/" />
+
+    <!-- Adatta il layout alla larghezza dello schermo (mobile). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Breve descrizione usata dai motori di ricerca. -->
+    <meta
+      name="description"
+      content="Fitness Club: catalogo corsi, dettagli e prenotazione delle lezioni. Progetto didattico Angular."
+    />
+
+    <!-- Colore della barra del browser su alcuni dispositivi. -->
+    <meta name="theme-color" content="#10241d" />
+
+    <!-- Icona della scheda del browser. -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <!-- Angular monta qui il componente radice App. -->
+    <app-root></app-root>
+  </body>
+</html>

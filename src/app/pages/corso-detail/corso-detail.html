@@ -1,0 +1,59 @@
+<!--
+     DETTAGLIO CORSO
+     -->
+
+<section class="pagina">
+  <div class="container">
+    <a class="link-indietro" routerLink="/corsi">← Corsi</a>
+
+    @if (corso(); as c) {
+      <div class="dettaglio">
+        <!-- Copertina grande con sfondo neutro -->
+        <div class="copertina">
+          <span class="emoji">{{ c.emoji }}</span>
+        </div>
+
+        <!-- Informazioni principali -->
+        <div class="info">
+          <span class="livello">{{ c.livello }}</span>
+
+          <h1>{{ c.nome }}</h1>
+          <p class="descrizione">{{ c.descrizione }}</p>
+
+          <dl class="meta">
+            <div>
+              <dt>Istruttore</dt>
+              <dd>{{ c.istruttore }}</dd>
+            </div>
+            <div>
+              <dt>Durata</dt>
+              <dd>{{ c.durata }} min</dd>
+            </div>
+            <div>
+              <dt>Orario</dt>
+              <dd>{{ c.orario }}</dd>
+            </div>
+            <div>
+              <dt>Posti</dt>
+              <dd>{{ c.postiDisponibili }} / {{ c.postiTotali }}</dd>
+            </div>
+          </dl>
+
+          <p class="prezzo">
+            {{ c.prezzo | currency: 'EUR' }}
+            <span>/ lezione</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Form di prenotazione -->
+      <app-prenota-form [corso]="c" />
+    } @else {
+      <div class="non-trovato">
+        <h1>Corso non trovato</h1>
+        <p>Il corso che cerchi non esiste o è stato rimosso dal catalogo.</p>
+        <a class="btn btn--primario" routerLink="/corsi">Torna ai corsi</a>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,53 @@
+/*
+   STILI DEL FOOTER
+   Una sola riga: logo, link e copyright.
+   */
+
+.site-footer {
+  margin-top: 32px;
+  padding: 24px 0;
+  background: var(--verde);
+  color: #b9c5bf;
+}
+
+.footer-interno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-logo {
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.footer-logo span {
+  margin-left: 3px;
+  font-weight: 500;
+  color: #8fa198;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 18px;
+  font-size: 0.85rem;
+}
+
+.footer-nav a:hover {
+  color: var(--lime);
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: #8fa198;
+}
+
+@media (max-width: 620px) {
+  .footer-interno {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,63 @@
+/*
+   STILI DELLA PAGINA CORSI
+   */
+
+.pagina-corsi {
+  padding: 36px 0 64px;
+}
+
+/* Filtri: una barra semplice, senza card */
+.filtri {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--bordo);
+  margin-bottom: 16px;
+}
+
+.filtri .btn {
+  height: 42px;
+}
+
+.conteggio {
+  margin-bottom: 16px;
+  color: var(--morbido);
+  font-size: 0.82rem;
+}
+
+/* Griglia delle card */
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .filtri {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campo-ricerca,
+  .filtri .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 660px) {
+  .griglia {
+    grid-template-columns: 1fr;
+  }
+
+  .filtri {
+    grid-template-columns: 1fr;
+  }
+}

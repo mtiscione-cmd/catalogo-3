@@ -1,0 +1,97 @@
+/*
+   STILI DELLA PAGINA ESERCIZI
+   Stessa griglia e stesso linguaggio visivo delle card dei corsi.
+   */
+
+.pagina {
+  padding: 36px 0 64px;
+}
+
+.ricerca {
+  max-width: 360px;
+  margin-bottom: 20px;
+}
+
+.conteggio {
+  margin-bottom: 16px;
+  color: var(--morbido);
+  font-size: 0.82rem;
+}
+
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.esercizio-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.esercizio-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 92px;
+  background: #f1f0ea;
+}
+
+.esercizio-cover .emoji {
+  font-size: 2.2rem;
+}
+
+.esercizio-contenuto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.esercizio-contenuto h3 {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.meta {
+  color: var(--testo);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.muscoli {
+  color: var(--morbido);
+  font-size: 0.74rem;
+}
+
+.descrizione {
+  color: var(--morbido);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.fonte {
+  margin-top: 18px;
+  color: var(--morbido);
+  font-size: 0.74rem;
+}
+
+.fonte a {
+  text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+  .griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 660px) {
+  .griglia {
+    grid-template-columns: 1fr;
+  }
+}

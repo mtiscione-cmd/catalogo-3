@@ -1,0 +1,16 @@
+/*
+   STILI DEL COMPONENTE RADICE
+   Il guscio occupa almeno tutto lo schermo (100dvh) e usa
+   flex in colonna: così il footer resta in basso anche quando
+   la pagina è corta.
+   */
+
+.guscio {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenuto {
+  flex: 1;
+}

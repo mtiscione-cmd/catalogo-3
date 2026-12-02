@@ -1,0 +1,115 @@
+<!--
+     FORM DI PRENOTAZIONE
+     Tre stati:
+     1. inviato()      -> conferma
+     2. giaPrenotato() -> avviso
+     3. altrimenti     -> form
+     -->
+
+<section class="prenotazione">
+  <!-- Colonna sinistra: riepilogo -->
+  <div class="prenotazione-info">
+    <h2>Prenota la lezione</h2>
+    <p>Compila i dati e conferma. Potrai annullare la prenotazione dalla tua area personale.</p>
+
+    <dl class="riepilogo">
+      <div>
+        <dt>Lezione</dt>
+        <dd>{{ corso().nome }}</dd>
+      </div>
+      <div>
+        <dt>Prezzo</dt>
+        <dd>{{ corso().prezzo | currency: 'EUR' }}</dd>
+      </div>
+      <div>
+        <dt>Posti liberi</dt>
+        <dd>{{ corso().postiDisponibili }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Colonna destra: form o messaggi -->
+  <div class="prenotazione-form">
+    @if (inviato()) {
+      <div class="avviso avviso--ok">
+        <h3>Prenotazione confermata</h3>
+        <p>Ti aspettiamo in sala. Trovi il riepilogo nella sezione prenotazioni.</p>
+        <a class="btn btn--scuro" routerLink="/prenotazioni">Vai alle prenotazioni</a>
+      </div>
+    } @else if (giaPrenotato()) {
+      <div class="avviso">
+        <h3>Hai già prenotato questo corso</h3>
+        <p>Puoi gestire o annullare la prenotazione dalla tua area personale.</p>
+        <a class="btn btn--scuro" routerLink="/prenotazioni">Gestisci prenotazioni</a>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="prenota()" novalidate>
+        <div class = "riga">
+          <label class="campo">
+            <span>Nome e cognome</span>
+            <input type="text" formControlName="nome" placeholder="Mario Rossi" />
+
+            @if (form.controls.nome.touched && form.controls.nome.hasError('required')) {
+              <small class="errore">Il nome è obbligatorio.</small>
+            }
+            @if (form.controls.nome.touched && form.controls.nome.hasError('minlength')) {
+              <small class="errore">Inserisci almeno 3 caratteri.</small>
+            }
+          </label>
+
+          <label class="campo">
+            <span>Email</span>
+            <input type="email" formControlName="email" placeholder="mario@email.it" />
+
+            @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+              <small class="errore">L'email è obbligatoria.</small>
+            }
+            @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+              <small class="errore">Inserisci un'email valida.</small>
+            }
+          </label>
+        </div>
+
+        <div class="riga">
+          <label class="campo">
+            <span>Data della lezione</span>
+            <input type="date" formControlName="data" [min]="dataMinima" />
+
+            @if (form.controls.data.touched && form.controls.data.hasError('required')) {
+              <small class="errore">Scegli una data.</small>
+            }
+          </label>
+
+          <label class="campo">
+            <span>Partecipanti (max 10)</span>
+            <input type="number" formControlName="partecipanti" min="1" max="10" />
+
+            @if (form.controls.partecipanti.touched && form.controls.partecipanti.hasError('min')) {
+              <small class="errore">Minimo 1 partecipante.</small>
+            }
+            @if (form.controls.partecipanti.touched && form.controls.partecipanti.hasError('max')) {
+              <small class="errore">Massimo 10 partecipanti.</small>
+            }
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" formControlName="accetta" />
+          <span>Accetto il regolamento della palestra e il trattamento dei dati.</span>
+        </label>
+
+        @if (form.controls.accetta.touched && form.controls.accetta.hasError('required')) {
+          <small class="errore">Devi accettare il regolamento per continuare.</small>
+        }
+
+        <!-- Totale aggiornato dal signal partecipanti -->
+        <div class="totale">
+          <span>Totale ({{ partecipanti() }} × {{ corso().prezzo | currency: 'EUR' }})</span>
+          <strong>{{ totale() | currency: 'EUR' }}</strong>
+        </div>
+
+        <button class="btn btn--primario btn--blocco" type="submit">Conferma prenotazione</button>
+      </form>
+    }
+  </div>
+</section>

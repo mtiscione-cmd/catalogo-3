@@ -1,0 +1,58 @@
+<!--
+     HOME
+     -->
+
+<!--
+     1. HERO
+     -->
+<section class="hero">
+  <div class="container hero-contenuto">
+    <span class="hero-label">Palestra a Palermo</span>
+
+    <h1>
+      Allenati con energia,<br />
+      cresci con metodo.
+    </h1>
+
+    <p class="hero-testo">
+      Corsi di forza, cardio, yoga e functional seguiti da istruttori certificati. Scegli il tuo
+      corso e prenota la lezione in pochi clic.
+    </p>
+
+    <div class="hero-azioni">
+      <a class="btn btn--primario" routerLink="/corsi">Scopri i corsi</a>
+      <a class="btn btn--chiaro" routerLink="/prenotazioni">Le mie prenotazioni</a>
+    </div>
+
+    <!-- Numeri calcolati dai dati del servizio -->
+    <div class="hero-dati">
+      <span
+        ><strong>{{ numeroCorsi }}</strong> corsi</span
+      >
+      <span
+        ><strong>{{ numeroCategorie }}</strong> discipline</span
+      >
+      <span
+        ><strong>{{ numeroIstruttori }}</strong> istruttori</span
+      >
+    </div>
+  </div>
+</section>
+
+<!--
+     2. CORSI IN EVIDENZA
+     -->
+<section class="sezione">
+  <div class="container">
+    <div class="intestazione-sezione">
+      <h2>Corsi in evidenza</h2>
+      <a class="link" routerLink="/corsi">Tutti i corsi →</a>
+    </div>
+
+    <div class="griglia">
+      @for (corso of corsiInEvidenza; track corso.id) {
+        <app-corso-card [corso]="corso" (prenota)="apriCorso($event)" />
+      }
+    </div>
+  </div>
+</section>
